@@ -1,0 +1,26 @@
+{
+  "id": "/amwan-finance/",
+  "name": "AMWAN FINANCE",
+  "short_name": "AMWAN",
+  "description": "Aplikasi pengurusan kewangan peribadi untuk merekod pendapatan, perbelanjaan dan bajet.",
+  "start_url": "/amwan-finance/",
+  "scope": "/amwan-finance/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#10264a",
+  "icons": [
+    {
+      "src": "/amwan-finance/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/amwan-finance/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
