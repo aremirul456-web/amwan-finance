@@ -1,196 +1,34 @@
 <!doctype html>
-<html lang="ms">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10264a">
-<title>AMWAN FINANCE</title>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10264a"><title>AMWAN FINANCE</title>
 <style>
-:root{--navy:#10264a;--blue:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--green:#0f9f6e;--red:#dc4355}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
-button,input,select{font:inherit}button{cursor:pointer}
-.wrap{max-width:980px;margin:auto;padding:22px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;font-size:20px}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900}
-.small{font-size:13px;color:var(--muted)}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #14213b08}
-.auth{max-width:430px;margin:8vh auto}
-h1{font-size:25px;margin:0 0 8px}h2{font-size:17px;margin:0 0 15px}
-label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
-input,select{width:100%;border:1px solid #d8e0eb;border-radius:11px;padding:13px;background:#fff;outline:none}
-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
-.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:700}
-.primary{background:var(--blue);color:#fff}.secondary{background:#edf2f8;color:var(--navy)}
-.full{width:100%;margin-top:18px}.linkbtn{border:0;background:none;color:var(--blue);font-weight:700;padding:10px}
-.hidden{display:none!important}.msg{font-size:13px;margin-top:12px;min-height:18px;color:var(--red)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.metric{background:var(--navy);color:#fff;border-radius:17px;padding:19px}
-.metric:nth-child(2){background:#e8f7f0;color:#126b4d}.metric:nth-child(3){background:#fff0f1;color:#a82e42}
-.metric .label{font-size:13px;opacity:.8}.metric .value{font-size:24px;font-weight:800;margin-top:8px;word-break:break-word}
-.mainGrid{display:grid;grid-template-columns: minmax(260px, .85fr) minmax(0,1.4fr);gap:16px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.pill{font-size:12px;padding:6px 9px;border-radius:30px;background:#edf2f8;color:#53627a}
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}.itemTitle{font-weight:700}.amount{font-weight:800;white-space:nowrap}
-.income{color:var(--green)}.expense{color:var(--red)}
-.delete{border:0;background:#fff0f1;color:var(--red);border-radius:8px;padding:7px 9px}
-.empty{text-align:center;color:var(--muted);padding:30px 8px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-@media(max-width:720px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.mainGrid{grid-template-columns:1fr}.metric{padding:16px}.metric .value{font-size:22px}.top{align-items:flex-start}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">AF</div><div>AMWAN FINANCE<div class="small">Pengurusan kewangan peribadi</div></div></div>
-    <button id="logoutBtn" class="btn secondary hidden">Log keluar</button>
-  </header>
-
-  <section id="authView" class="card auth">
-    <h1 id="authTitle">Selamat datang</h1>
-    <p class="small" id="authSubtitle">Log masuk atau daftar akaun baharu untuk mula merekod kewangan.</p>
-    <form id="authForm">
-      <label>Alamat emel</label><input id="email" type="email" autocomplete="email" required placeholder="nama@email.com">
-      <label>Kata laluan</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Sekurang-kurangnya 6 aksara">
-      <button id="authSubmit" class="btn primary full" type="submit">Log masuk</button>
-    </form>
-    <div class="row" style="margin-top:12px"><span class="small" id="switchText">Belum ada akaun?</span><button id="switchAuth" class="linkbtn">Daftar akaun</button></div>
-    <div id="authMsg" class="msg" role="status"></div>
-  </section>
-
-  <main id="appView" class="hidden">
-    <div class="row" style="margin-bottom:15px"><div><h1>Dashboard</h1><div class="small" id="userEmail"></div></div><span class="pill">Akaun peribadi</span></div>
-    <section class="grid">
-      <div class="metric"><div class="label">Baki keseluruhan</div><div class="value" id="balance">RM 0.00</div></div>
-      <div class="metric"><div class="label">Jumlah duit masuk</div><div class="value" id="incomeTotal">RM 0.00</div></div>
-      <div class="metric"><div class="label">Jumlah duit keluar</div><div class="value" id="expenseTotal">RM 0.00</div></div>
-    </section>
-    <section class="mainGrid">
-      <div class="card">
-        <h2>Tambah rekod</h2>
-        <form id="recordForm">
-          <label>Jenis transaksi</label>
-          <select id="type"><option value="income">Duit masuk</option><option value="expense">Duit keluar</option></select>
-          <label>Perkara</label><input id="title" maxlength="70" required placeholder="Contoh: Gaji, barang dapur">
-          <label>Kategori</label>
-          <select id="category"><option>Gaji</option><option>Bisnes</option><option>Makanan</option><option>Bil</option><option>Pengangkutan</option><option>Rumah</option><option>Keluarga</option><option>Hutang / Pinjaman</option><option>Kesihatan</option><option>Lain-lain</option></select>
-          <label>Jumlah (RM)</label><input id="amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="0.00">
-          <label>Tarikh</label><input id="date" type="date" required>
-          <button class="btn primary full" id="saveBtn" type="submit">Simpan rekod</button>
-          <div id="recordMsg" class="msg" role="status"></div>
-        </form>
-      </div>
-      <div class="card">
-        <div class="row"><h2>Sejarah transaksi</h2><span class="pill" id="recordCount">0 rekod</span></div>
-        <div id="records"><div class="empty">Belum ada rekod. Tambah transaksi pertama anda.</div></div>
-      </div>
-    </section>
-  </main>
-  <footer>AMWAN FINANCE · Simpan rekod kewangan anda dengan lebih teratur.</footer>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+:root{--n:#10264a;--b:#2563eb;--bg:#f3f6fb;--ink:#172033;--muted:#64748b;--line:#e5eaf2;--g:#0f9f6e;--r:#dc4355}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1050px;margin:auto;padding:18px}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{margin-bottom:20px}.brand{display:flex;align-items:center;gap:10px;color:var(--n);font-weight:800}.logo{background:var(--n);color:white;padding:13px;border-radius:12px}.small{font-size:12px;color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 4px 16px #14213b08}h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:0 0 14px}.auth{max-width:430px;margin:8vh auto}label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}input,select{width:100%;padding:12px;border:1px solid #d8e0eb;border-radius:10px;background:white}.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:bold}.primary{background:var(--b);color:white}.secondary{background:#edf2f8;color:var(--n)}.full{width:100%;margin-top:16px}.link{border:0;background:none;color:var(--b);font-weight:bold}.hidden{display:none!important}.msg{font-size:13px;color:var(--r);margin-top:10px;min-height:16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.metric{background:var(--n);color:white;border-radius:15px;padding:16px}.metric:nth-child(2){background:#e8f7f0;color:#126b4d}.metric:nth-child(3){background:#fff0f1;color:#a82e42}.value{font-size:22px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0}.tab{border:1px solid var(--line);background:white;border-radius:25px;padding:10px 15px;white-space:nowrap;font-weight:bold;color:var(--n)}.tab.active{background:var(--n);color:white}.section{display:none}.section.active{display:block}.main{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.5fr);gap:14px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.amount{font-weight:bold;white-space:nowrap}.income{color:var(--g)}.expense{color:var(--r)}.delete{border:0;border-radius:8px;padding:7px 10px;background:#fff0f1;color:var(--r)}.empty{text-align:center;color:var(--muted);padding:25px 5px}.pill{font-size:11px;background:#edf2f8;padding:6px 9px;border-radius:20px;color:#53627a}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.barrow{display:grid;grid-template-columns:85px 1fr auto;gap:8px;align-items:center;margin:14px 0;font-size:13px}.barbg{height:12px;background:#edf2f8;border-radius:20px;overflow:hidden}.barfill{height:100%;background:var(--b);border-radius:20px}.barfill.red{background:var(--r)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}@media(max-width:700px){.wrap{padding:13px}.grid,.main,.two{grid-template-columns:1fr}.value{font-size:21px}}@media print{body{background:white}.top button,.tabs,.no-print,#authView,footer{display:none!important}.wrap{padding:0}.section{display:none!important}#reportsSection{display:block!important}.card{box-shadow:none}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">AF</div><div>AMWAN FINANCE<div class="small">Pengurusan kewangan peribadi</div></div></div><button id="logout" class="btn secondary hidden">Log keluar</button></header>
+<section id="auth" class="card auth"><h1 id="authTitle">Selamat datang</h1><p class="small" id="authDesc">Log masuk atau daftar akaun baharu.</p><form id="authForm"><label>Alamat emel</label><input id="email" type="email" required><label>Kata laluan</label><input id="password" type="password" minlength="6" required><button id="authBtn" class="btn primary full">Log masuk</button></form><div class="row" style="margin-top:10px"><span class="small" id="switchText">Belum ada akaun?</span><button id="switch" class="link">Daftar akaun</button></div><div id="authMsg" class="msg"></div></section>
+<main id="app" class="hidden"><div class="row"><div><h1>Dashboard</h1><div class="small" id="who"></div></div><span class="pill">Akaun peribadi</span></div>
+<div class="grid"><div class="metric"><div class="small" style="color:inherit">Baki keseluruhan</div><div class="value" id="balance">RM 0.00</div></div><div class="metric"><div class="small" style="color:inherit">Duit masuk</div><div class="value" id="incomeTotal">RM 0.00</div></div><div class="metric"><div class="small" style="color:inherit">Duit keluar</div><div class="value" id="expenseTotal">RM 0.00</div></div></div>
+<nav class="tabs no-print"><button class="tab active" data-tab="transactions">Transaksi</button><button class="tab" data-tab="reports">Laporan</button><button class="tab" data-tab="budget">Bajet</button></nav>
+<section id="transactions" class="section active"><div class="main"><div class="card"><h2>Tambah transaksi</h2><form id="txForm"><label>Jenis</label><select id="type"><option value="income">Duit masuk</option><option value="expense">Duit keluar</option></select><label>Perkara</label><input id="title" maxlength="70" required placeholder="Contoh: Gaji, barang dapur"><label>Kategori</label><select id="category"><option>Gaji</option><option>Bisnes</option><option>Makanan</option><option>Bil</option><option>Pengangkutan</option><option>Rumah</option><option>Keluarga</option><option>Hutang / Pinjaman</option><option>Kesihatan</option><option>Lain-lain</option></select><label>Jumlah (RM)</label><input id="amount" type="number" min=".01" step=".01" required><label>Tarikh</label><input id="date" type="date" required><button id="save" class="btn primary full">Simpan rekod</button><div id="txMsg" class="msg"></div></form></div>
+<div class="card"><div class="row"><h2>Sejarah transaksi</h2><span id="count" class="pill">0 rekod</span></div><label class="no-print">Cari transaksi</label><input id="search" class="no-print" placeholder="Cari perkara atau kategori..."><div id="records"><div class="empty">Belum ada rekod.</div></div></div></div></section>
+<section id="reports" class="section"><div class="card"><div class="row"><h2>Laporan bulanan</h2><button id="pdf" class="btn secondary no-print">Cetak / Simpan PDF</button></div><div class="two"><div><label>Bulan laporan</label><input id="reportMonth" type="month"></div><div><label>Bilangan rekod</label><p id="reportCount" class="pill">0 transaksi</p></div></div><div class="grid"><div class="metric"><div class="small" style="color:inherit">Masuk bulan ini</div><div class="value" id="mIn">RM 0.00</div></div><div class="metric"><div class="small" style="color:inherit">Keluar bulan ini</div><div class="value" id="mOut">RM 0.00</div></div><div class="metric"><div class="small" style="color:inherit">Baki bulan ini</div><div class="value" id="mBal">RM 0.00</div></div></div><h2>Perbandingan aliran wang</h2><div id="chart"></div><h2 style="margin-top:20px">Butiran transaksi</h2><div class="tablewrap"><table><thead><tr><th>Tarikh</th><th>Perkara</th><th>Jenis</th><th>Jumlah</th></tr></thead><tbody id="reportRows"></tbody></table></div></div></section>
+<section id="budget" class="section"><div class="card"><h2>Bajet perbelanjaan bulanan</h2><p class="small">Bajet disimpan pada akaun anda sahaja.</p><label>Bulan bajet</label><input id="budgetMonth" type="month"><label>Had bajet (RM)</label><input id="budgetAmount" type="number" min=".01" step=".01" placeholder="Contoh: 1500"><button id="saveBudget" class="btn primary full">Simpan bajet</button><div id="budgetMsg" class="msg"></div><div style="margin-top:22px"><div class="row"><b>Penggunaan bajet</b><b id="usage">RM 0.00 / RM 0.00</b></div><div class="barbg" style="height:15px;margin-top:10px"><div id="budgetBar" class="barfill red" style="width:0%"></div></div><p id="budgetNote" class="small">Belum ada bajet.</p></div></div></section></main><footer>AMWAN FINANCE · Rekod kewangan peribadi</footer></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyBK7ocuAOOeO4uApFDygQOvSjY1n2x5w4E",
-  authDomain: "amwan-finance-f141f.firebaseapp.com",
-  projectId: "amwan-finance-f141f",
-  storageBucket: "amwan-finance-f141f.firebasestorage.app",
-  messagingSenderId: "1052103129024",
-  appId: "1:1052103129024:web:63794b2f6b6572f5cdfa25"
-};
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-let currentUser = null, isRegister = false, unsubscribe = null, allRecords = [];
-const $ = id => document.getElementById(id);
-const money = n => new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(n || 0);
-$('date').value = new Date().toISOString().slice(0,10);
-
-function setAuthMode(register){
-  isRegister = register;
-  $('authTitle').textContent = register ? 'Cipta akaun baharu' : 'Selamat datang';
-  $('authSubtitle').textContent = register ? 'Daftar menggunakan emel dan kata laluan.' : 'Log masuk untuk melihat rekod kewangan anda.';
-  $('authSubmit').textContent = register ? 'Daftar akaun' : 'Log masuk';
-  $('switchText').textContent = register ? 'Sudah ada akaun?' : 'Belum ada akaun?';
-  $('switchAuth').textContent = register ? 'Log masuk' : 'Daftar akaun';
-  $('password').autocomplete = register ? 'new-password' : 'current-password';
-  $('authMsg').textContent = '';
-}
-$('switchAuth').addEventListener('click',()=>setAuthMode(!isRegister));
-$('authForm').addEventListener('submit',async e=>{
-  e.preventDefault(); $('authSubmit').disabled=true; $('authMsg').textContent='';
-  try{
-    const email=$('email').value.trim(), password=$('password').value;
-    if(isRegister) await auth.createUserWithEmailAndPassword(email,password);
-    else await auth.signInWithEmailAndPassword(email,password);
-  }catch(err){ $('authMsg').textContent = friendlyError(err.code); }
-  finally{$('authSubmit').disabled=false;}
-});
-function friendlyError(code){
- const messages={
- 'auth/email-already-in-use':'Emel ini sudah didaftarkan.',
- 'auth/invalid-email':'Format emel tidak sah.',
- 'auth/weak-password':'Kata laluan terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.',
- 'auth/user-not-found':'Akaun tidak ditemui. Sila daftar dahulu.',
- 'auth/wrong-password':'Kata laluan tidak betul.',
- 'auth/invalid-credential':'Emel atau kata laluan tidak betul.',
- 'auth/too-many-requests':'Terlalu banyak cubaan. Cuba lagi kemudian.',
- 'auth/network-request-failed':'Masalah internet. Sila cuba lagi.'
- };
- return messages[code] || ('Tidak berjaya: '+code);
-}
-$('logoutBtn').addEventListener('click',()=>auth.signOut());
-auth.onAuthStateChanged(user=>{
- currentUser=user;
- $('authView').classList.toggle('hidden',!!user);
- $('appView').classList.toggle('hidden',!user);
- $('logoutBtn').classList.toggle('hidden',!user);
- if(user){$('userEmail').textContent=user.email || ''; listenRecords();}
- else {if(unsubscribe){unsubscribe();unsubscribe=null;} allRecords=[];}
-});
-function listenRecords(){
- if(unsubscribe) unsubscribe();
- const ref=db.collection('users').doc(currentUser.uid).collection('transactions');
- unsubscribe=ref.orderBy('date','desc').onSnapshot(snapshot=>{
-   allRecords=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-   render();
- },err=>{$('records').innerHTML='<div class="empty">Tidak dapat memuat rekod. Semak sambungan internet atau peraturan Firestore.</div>';});
-}
-$('recordForm').addEventListener('submit',async e=>{
- e.preventDefault();
- const btn=$('saveBtn'); btn.disabled=true; $('recordMsg').textContent='';
- const amount=Number($('amount').value);
- if(!Number.isFinite(amount)||amount<=0){$('recordMsg').textContent='Masukkan jumlah yang sah.';btn.disabled=false;return;}
- const record={type:$('type').value,title:$('title').value.trim(),category:$('category').value,amount,date:$('date').value,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
- try{
-  await db.collection('users').doc(currentUser.uid).collection('transactions').add(record);
-  $('recordForm').reset();$('date').value=new Date().toISOString().slice(0,10);
-  $('recordMsg').style.color='var(--green)';$('recordMsg').textContent='Rekod berjaya disimpan.';
- }catch(err){$('recordMsg').style.color='var(--red)';$('recordMsg').textContent='Gagal simpan: '+err.message;}
- finally{btn.disabled=false;}
-});
-async function removeRecord(id){
- if(!confirm('Padam rekod ini?')) return;
- try{await db.collection('users').doc(currentUser.uid).collection('transactions').doc(id).delete();}
- catch(err){alert('Tidak berjaya padam rekod: '+err.message);}
-}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){
- const income=allRecords.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount||0),0);
- const expense=allRecords.filter(x=>x.type==='expense').reduce((s,x)=>s+Number(x.amount||0),0);
- $('balance').textContent=money(income-expense);$('incomeTotal').textContent=money(income);$('expenseTotal').textContent=money(expense);
- $('recordCount').textContent=allRecords.length+' rekod';
- if(!allRecords.length){$('records').innerHTML='<div class="empty">Belum ada rekod. Tambah transaksi pertama anda.</div>';return;}
- $('records').innerHTML=allRecords.map(r=>`<div class="item">
- <div style="min-width:0"><div class="itemTitle">${escapeHtml(r.title)}</div><div class="small">${escapeHtml(r.category)} · ${escapeHtml(r.date||'')}</div></div>
- <div style="display:flex;align-items:center;gap:9px"><span class="amount ${r.type==='income'?'income':'expense'}">${r.type==='income'?'+':'−'}${money(r.amount)}</span><button class="delete" data-id="${r.id}" aria-label="Padam rekod">×</button></div>
- </div>`).join('');
- $('records').querySelectorAll('.delete').forEach(btn=>btn.addEventListener('click',()=>removeRecord(btn.dataset.id)));
-}
-</script>
-</body>
-</html>
+const firebaseConfig={apiKey:"AIzaSyBK7ocuAOOeO4uApFDygQOvSjY1n2x5w4E",authDomain:"amwan-finance-f141f.firebaseapp.com",projectId:"amwan-finance-f141f",storageBucket:"amwan-finance-f141f.firebasestorage.app",messagingSenderId:"1052103129024",appId:"1:1052103129024:web:63794b2f6b6572f5cdfa25"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();let user=null,isRegister=false,stopTx=null,stopUser=null,items=[],budgets={};const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('ms-MY',{style:'currency',currency:'MYR'}).format(Number(n)||0);let now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');$('date').value=now.toISOString().slice(0,10);$('reportMonth').value=ym;$('budgetMonth').value=ym;
+function mode(v){isRegister=v;$('authTitle').textContent=v?'Cipta akaun baharu':'Selamat datang';$('authDesc').textContent=v?'Daftar menggunakan emel dan kata laluan.':'Log masuk untuk melihat rekod kewangan.';$('authBtn').textContent=v?'Daftar akaun':'Log masuk';$('switchText').textContent=v?'Sudah ada akaun?':'Belum ada akaun?';$('switch').textContent=v?'Log masuk':'Daftar akaun';$('authMsg').textContent=''}$('switch').onclick=()=>mode(!isRegister);
+$('authForm').onsubmit=async e=>{e.preventDefault();$('authBtn').disabled=true;try{let em=$('email').value.trim(),pw=$('password').value;if(isRegister)await auth.createUserWithEmailAndPassword(em,pw);else await auth.signInWithEmailAndPassword(em,pw)}catch(x){$('authMsg').textContent=({'auth/email-already-in-use':'Emel sudah didaftarkan.','auth/weak-password':'Kata laluan perlu sekurang-kurangnya 6 aksara.','auth/invalid-email':'Emel tidak sah.','auth/invalid-credential':'Emel atau kata laluan salah.','auth/too-many-requests':'Terlalu banyak cubaan. Cuba lagi kemudian.'})[x.code]||x.message}finally{$('authBtn').disabled=false}};
+$('logout').onclick=()=>auth.signOut();auth.onAuthStateChanged(u=>{user=u;$('auth').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);$('logout').classList.toggle('hidden',!u);if(u){$('who').textContent=u.email||'';listen()}else{if(stopTx)stopTx();if(stopUser)stopUser();items=[];budgets={}}});
+const uref=()=>db.collection('users').doc(user.uid),tref=()=>uref().collection('transactions');
+function listen(){if(stopTx)stopTx();if(stopUser)stopUser();stopTx=tref().orderBy('date','desc').onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>alert('Ralat membaca rekod: '+e.message));stopUser=uref().onSnapshot(d=>{budgets=(d.exists&&d.data().budgets)||{};renderBudget()})}
+$('txForm').onsubmit=async e=>{e.preventDefault();let n=Number($('amount').value);if(!(n>0)){ $('txMsg').textContent='Masukkan jumlah yang sah.';return }$('save').disabled=true;try{await tref().add({type:$('type').value,title:$('title').value.trim(),category:$('category').value,amount:n,date:$('date').value,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$('txForm').reset();$('date').value=now.toISOString().slice(0,10);$('txMsg').style.color='var(--g)';$('txMsg').textContent='Rekod berjaya disimpan.'}catch(x){$('txMsg').textContent='Gagal simpan: '+x.message}finally{$('save').disabled=false}};
+async function removeTx(id){if(confirm('Padam rekod ini?'))try{await tref().doc(id).delete()}catch(x){alert(x.message)}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sum(a){return a.reduce((v,r)=>{v[r.type==='income'?'in':'out']+=Number(r.amount)||0;return v},{in:0,out:0})}function byMonth(m){return items.filter(r=>(r.date||'').slice(0,7)===m)}
+function render(){let t=sum(items);$('balance').textContent=money(t.in-t.out);$('incomeTotal').textContent=money(t.in);$('expenseTotal').textContent=money(t.out);$('count').textContent=items.length+' rekod';renderItems();renderReport();renderBudget()}
+function renderItems(){let q=$('search').value.toLowerCase(),a=items.filter(r=>(r.title+' '+r.category).toLowerCase().includes(q));$('records').innerHTML=a.length?a.map(r=>`<div class="item"><div><b>${esc(r.title)}</b><div class="small">${esc(r.category)} · ${esc(r.date)}</div></div><div class="row"><span class="amount ${r.type==='income'?'income':'expense'}">${r.type==='income'?'+':'−'}${money(r.amount)}</span><button class="delete" data-id="${r.id}">×</button></div></div>`).join(''):'<div class="empty">Tiada transaksi ditemui.</div>';$('records').querySelectorAll('.delete').forEach(b=>b.onclick=()=>removeTx(b.dataset.id))}$('search').oninput=renderItems;
+function renderReport(){let a=byMonth($('reportMonth').value||ym),t=sum(a),mx=Math.max(t.in,t.out,1);$('mIn').textContent=money(t.in);$('mOut').textContent=money(t.out);$('mBal').textContent=money(t.in-t.out);$('reportCount').textContent=a.length+' transaksi';$('chart').innerHTML=`<div class="barrow"><span>Masuk</span><div class="barbg"><div class="barfill" style="width:${t.in/mx*100}%"></div></div><b>${money(t.in)}</b></div><div class="barrow"><span>Keluar</span><div class="barbg"><div class="barfill red" style="width:${t.out/mx*100}%"></div></div><b>${money(t.out)}</b></div>`;$('reportRows').innerHTML=a.length?a.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.title)}</td><td>${r.type==='income'?'Masuk':'Keluar'}</td><td>${money(r.amount)}</td></tr>`).join(''):'<tr><td colspan="4">Tiada transaksi bulan ini.</td></tr>'}
+$('reportMonth').onchange=renderReport;$('pdf').onclick=()=>window.print();
+$('saveBudget').onclick=async()=>{let m=$('budgetMonth').value,n=Number($('budgetAmount').value);if(!m||!(n>0)){$('budgetMsg').textContent='Masukkan bulan dan jumlah bajet yang sah.';return}try{await uref().set({budgets:{[m]:n}},{merge:true});$('budgetMsg').style.color='var(--g)';$('budgetMsg').textContent='Bajet berjaya disimpan.'}catch(x){$('budgetMsg').textContent='Gagal simpan: '+x.message}};
+$('budgetMonth').onchange=renderBudget;function renderBudget(){let m=$('budgetMonth').value||ym,b=Number(budgets[m]||0),spent=sum(byMonth(m)).out,p=b?Math.min(100,spent/b*100):0;$('budgetAmount').value=b||'';$('usage').textContent=money(spent)+' / '+money(b);$('budgetBar').style.width=p+'%';$('budgetNote').textContent=!b?'Belum ada bajet untuk bulan ini.':spent>b?'Bajet melebihi had sebanyak '+money(spent-b):'Baki bajet: '+money(b-spent)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='reports')renderReport();if(b.dataset.tab==='budget')renderBudget()});
+</script></body></html>
