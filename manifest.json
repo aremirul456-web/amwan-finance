@@ -6,6 +6,11 @@
   "start_url": "/amwan-finance/",
   "scope": "/amwan-finance/",
   "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "tabbed",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#ffffff",
   "theme_color": "#10264a",
@@ -20,7 +25,21 @@
       "src": "/amwan-finance/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard AMWAN",
+      "short_name": "Dashboard",
+      "description": "Buka ringkasan kewangan",
+      "url": "/amwan-finance/"
+    },
+    {
+      "name": "Rekod kewangan",
+      "short_name": "Rekod",
+      "description": "Buka aplikasi untuk merekod kewangan",
+      "url": "/amwan-finance/#transactions"
     }
   ]
 }

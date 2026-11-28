@@ -1,0 +1,9 @@
+AMWAN FINANCE PWA
+
+Muat naik SEMUA fail dalam ZIP ini ke root repositori GitHub Pages (folder amwan-finance), gantikan index.html lama dengan index.html dalam pakej ini.
+
+Termasuk: standalone display, cache app shell untuk buka semula ketika offline selepas lawatan pertama, Firestore persistence (jika browser menyokong), shortcut manifest, dan service worker.
+
+Had penting: Background Sync hanya kerangka asas dan belum menyegerakkan transaksi tersimpan secara automatik; Periodic Background Sync, Push Notifications (perlukan server/push subscription), File Handlers, Launch Handler, Protocol Handlers, Share Target, Widgets, Edge Side Panel, Window Controls Overlay, Tabbed Display dan Note Taking tidak dijamin berfungsi pada Android/Chrome atau melalui GitHub Pages. Sesetengahnya eksperimen/khusus browser atau memerlukan kod backend dan UI tambahan.
+
+Selepas upload: buka app dengan internet sekali, tunggu selesai, tutup dan buka semula. Untuk APK tanpa bar alamat, Digital Asset Links (/.well-known/assetlinks.json) mesti dipasang dengan package name dan SHA-256 signing fingerprint yang betul daripada APK/TWA PWABuilder; fail ini tidak boleh direka tanpa nilai tersebut.
